@@ -19,8 +19,11 @@ tracing-subscriber = { workspace = true }
 anyhow = { workspace = true }
 thiserror = { workspace = true }
 bollard = "0.18"
+tonic = "0.12"
+prost = "0.13"
 tokio-stream = "0.1"
 tar = "0.4"
 walkdir = "2"
 toml = "0.8"
 dirs = "6"
+uuid = { version = "1", features = ["v4"] }

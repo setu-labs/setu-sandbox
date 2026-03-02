@@ -1421,6 +1421,7 @@ dependencies = [
  "anyhow",
  "bollard",
  "dirs",
+ "prost",
  "serde",
  "serde_json",
  "setu-sandbox-proto",
@@ -1429,8 +1430,10 @@ dependencies = [
  "tokio",
  "tokio-stream",
  "toml",
+ "tonic",
  "tracing",
  "tracing-subscriber",
+ "uuid",
  "walkdir",
 ]
 

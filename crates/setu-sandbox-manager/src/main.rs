@@ -1,11 +1,17 @@
-#[allow(dead_code)]
+mod agent_client;
 mod config;
-#[allow(dead_code)]
 mod docker;
+mod grpc_service;
+mod pool;
+mod sandbox_state;
 
 use config::Config;
 use docker::DockerRuntime;
+use grpc_service::SandboxControlService;
+use pool::WarmPool;
+use setu_sandbox_proto::control::sandbox_control_server::SandboxControlServer;
 use std::path::PathBuf;
+use std::sync::Arc;
 use tracing::info;
 
 const VERSION: &str = env!("CARGO_PKG_VERSION");
@@ -22,10 +28,9 @@ async fn main() -> anyhow::Result<()> {
     info!("setu-sandbox-manager v{VERSION}");
 
     // Load config
-    let config_path = std::env::args()
-        .nth(1)
-        .map(PathBuf::from);
+    let config_path = std::env::args().nth(1).map(PathBuf::from);
     let config = Config::load_or_default(config_path.as_deref())?;
+    let grpc_addr = config.manager.grpc_listen.parse()?;
     info!(grpc = %config.manager.grpc_listen, "Config loaded");
 
     // Init Docker runtime
@@ -40,9 +45,38 @@ async fn main() -> anyhow::Result<()> {
         "Docker daemon connected"
     );
 
-    info!("Sandbox manager ready. Templates: {:?}", config.templates.keys().collect::<Vec<_>>());
+    info!(
+        "Sandbox manager ready. Templates: {:?}",
+        config.templates.keys().collect::<Vec<_>>()
+    );
 
-    // TODO: Phase 3 — start gRPC server, warm pool, accept requests
+    // Create gRPC service
+    let mut service = SandboxControlService::new(docker, config);
+
+    // Start warm pool
+    let pool_config = service.config().clone();
+    let pool_docker = service.docker().clone();
+    let pool = Arc::new(WarmPool::new(pool_docker, pool_config));
+    service.set_pool(pool.clone());
+
+    let service = Arc::new(service);
+
+    // Background: prefetch images + spawn warm containers
+    {
+        let pool = pool.clone();
+        tokio::spawn(async move { pool.prefetch().await });
+    }
+    {
+        let pool = pool.clone();
+        tokio::spawn(async move { pool.maintenance_loop().await });
+    }
+
+    info!(addr = %grpc_addr, "Starting gRPC server");
+
+    tonic::transport::Server::builder()
+        .add_service(SandboxControlServer::from_arc(service))
+        .serve(grpc_addr)
+        .await?;
 
     Ok(())
 }

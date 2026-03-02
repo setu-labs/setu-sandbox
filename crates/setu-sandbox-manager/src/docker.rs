@@ -266,6 +266,11 @@ impl DockerRuntime {
         Ok(())
     }
 
+    /// Check if a Docker image exists locally.
+    pub async fn image_exists(&self, tag: &str) -> bool {
+        self.client.inspect_image(tag).await.is_ok()
+    }
+
     /// List containers with a specific label filter.
     pub async fn list_containers_by_label(&self, label: &str, value: &str) -> Result<Vec<String>> {
         use bollard::container::ListContainersOptions;
