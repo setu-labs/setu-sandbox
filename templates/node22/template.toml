@@ -1,0 +1,11 @@
+[template]
+id = "node22"
+name = "Node.js 22"
+description = "Node.js 22 LTS runtime"
+languages = ["javascript", "node", "typescript"]
+base_image = "node:22-slim"
+
+[resources]
+memory_bytes = 268435456  # 256 MB
+cpu_quota = 50000
+timeout_ms = 30000

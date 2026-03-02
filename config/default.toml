@@ -1,0 +1,86 @@
+# Setu Sandbox Manager — Default Configuration
+
+[manager]
+grpc_listen = "127.0.0.1:9090"       # gRPC control plane address
+log_level = "info"                     # trace, debug, info, warn, error
+
+[docker]
+socket = "auto"                        # "auto" detects: /var/run/docker.sock, ~/.colima/docker.sock
+api_version = "1.43"                   # minimum Docker API version
+image_prefix = "setu-sandbox"          # image tag prefix
+
+[pool]
+enabled = true
+min_warm = 2                           # minimum warm containers per template
+max_warm = 10                          # maximum warm containers per template
+max_total = 50                         # total container limit across all templates
+idle_timeout_secs = 300                # destroy idle containers after 5 min
+prefetch_templates = ["python3", "node22"]  # pre-warm these on startup
+
+[defaults]
+memory_bytes = 268435456               # 256 MB
+cpu_quota = 50000                      # 50% of one core (microseconds per 100ms)
+disk_bytes = 536870912                 # 512 MB tmpfs
+max_pids = 100
+timeout_ms = 30000                     # 30 seconds
+network_mode = "none"                  # "none", "filtered", "full"
+user = "sandbox"                       # non-root user inside container
+
+[defaults.env]
+TERM = "xterm-256color"
+LANG = "en_US.UTF-8"
+
+[agent]
+socket_path = "/run/setu/agent.sock"   # inside container
+max_concurrent = 5                     # parallel executions per container
+health_interval_secs = 10              # health check frequency
+shutdown_timeout_secs = 5              # graceful shutdown wait
+
+[templates.python3]
+image = "setu-sandbox-python3"
+dockerfile = "templates/python3/Dockerfile"
+memory_bytes = 268435456               # 256 MB
+cpu_quota = 50000
+timeout_ms = 30000
+
+[templates.node22]
+image = "setu-sandbox-node22"
+dockerfile = "templates/node22/Dockerfile"
+memory_bytes = 268435456
+cpu_quota = 50000
+timeout_ms = 30000
+
+[templates.rust-latest]
+image = "setu-sandbox-rust"
+dockerfile = "templates/rust-latest/Dockerfile"
+memory_bytes = 536870912               # 512 MB (rustc needs more)
+cpu_quota = 100000
+timeout_ms = 60000
+
+[templates.go-latest]
+image = "setu-sandbox-go"
+dockerfile = "templates/go-latest/Dockerfile"
+memory_bytes = 536870912
+cpu_quota = 100000
+timeout_ms = 60000
+
+[templates.java21]
+image = "setu-sandbox-java21"
+dockerfile = "templates/java21/Dockerfile"
+memory_bytes = 536870912
+cpu_quota = 100000
+timeout_ms = 60000
+
+[templates.cpp-latest]
+image = "setu-sandbox-cpp"
+dockerfile = "templates/cpp-latest/Dockerfile"
+memory_bytes = 268435456
+cpu_quota = 100000
+timeout_ms = 30000
+
+[templates.multi]
+image = "setu-sandbox-multi"
+dockerfile = "templates/multi/Dockerfile"
+memory_bytes = 536870912
+cpu_quota = 100000
+timeout_ms = 60000

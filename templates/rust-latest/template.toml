@@ -1,0 +1,11 @@
+[template]
+id = "rust-latest"
+name = "Rust (latest stable)"
+description = "Rust toolchain with rustc and cargo"
+languages = ["rust"]
+base_image = "rust:slim"
+
+[resources]
+memory_bytes = 536870912  # 512 MB
+cpu_quota = 100000
+timeout_ms = 60000

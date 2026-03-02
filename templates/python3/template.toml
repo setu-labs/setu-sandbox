@@ -1,0 +1,14 @@
+[template]
+id = "python3"
+name = "Python 3.12"
+description = "Python 3.12 with common data science libraries"
+languages = ["python", "python3"]
+base_image = "python:3.12-slim"
+
+[resources]
+memory_bytes = 268435456  # 256 MB
+cpu_quota = 50000
+timeout_ms = 30000
+
+[packages]
+pip = ["numpy", "pandas", "matplotlib", "scipy", "sympy", "requests"]

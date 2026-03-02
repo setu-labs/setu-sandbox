@@ -1,0 +1,77 @@
+// FlatBuffers schema — data plane messages between manager ↔ agent.
+// Used over Unix domain sockets for zero-copy performance.
+// NOTE: Requires flatc to compile. build.rs gracefully skips if flatc absent.
+
+namespace setu.sandbox.data;
+
+enum Language : byte {
+  Python = 0,
+  JavaScript = 1,
+  Bash = 2,
+  Rust = 3,
+  Go = 4,
+  Java = 5,
+  Cpp = 6,
+}
+
+enum OutputStream : byte {
+  Stdout = 0,
+  Stderr = 1,
+}
+
+table EnvVar {
+  key: string;
+  value: string;
+}
+
+// Manager → Agent: execute code
+table ExecRequest {
+  request_id: string;
+  language: Language;
+  code: string;
+  env_vars: [EnvVar];
+  timeout_ms: int64;
+  working_dir: string;
+}
+
+// Agent → Manager: streaming output chunk
+table ExecOutput {
+  request_id: string;
+  stream: OutputStream;
+  data: [byte];
+  timestamp_ms: int64;
+}
+
+// Agent → Manager: execution complete
+table ExecResult {
+  request_id: string;
+  exit_code: int32;
+  duration_ms: int64;
+  peak_memory_bytes: int64;
+  cpu_time_ms: int64;
+  timed_out: bool;
+}
+
+// Bidirectional health check
+table HealthCheck {
+  timestamp_ms: int64;
+}
+
+table HealthResponse {
+  timestamp_ms: int64;
+  uptime_ms: int64;
+  active_executions: int32;
+}
+
+// Kill a running execution
+table KillRequest {
+  request_id: string;
+  signal: int32;  // SIGTERM=15, SIGKILL=9
+}
+
+table KillResponse {
+  request_id: string;
+  killed: bool;
+}
+
+root_type ExecRequest;

@@ -1,0 +1,11 @@
+[template]
+id = "java21"
+name = "Java 21"
+description = "Eclipse Temurin JDK 21"
+languages = ["java"]
+base_image = "eclipse-temurin:21-jdk-jammy"
+
+[resources]
+memory_bytes = 536870912  # 512 MB
+cpu_quota = 100000
+timeout_ms = 60000

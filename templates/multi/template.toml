@@ -1,0 +1,11 @@
+[template]
+id = "multi"
+name = "Multi-language"
+description = "Python, Node.js, Go, C/C++, Bash — all in one container"
+languages = ["python", "python3", "javascript", "node", "go", "golang", "c", "cpp", "c++", "bash", "sh"]
+base_image = "ubuntu:24.04"
+
+[resources]
+memory_bytes = 536870912  # 512 MB
+cpu_quota = 100000
+timeout_ms = 60000

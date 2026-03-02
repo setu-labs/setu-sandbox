@@ -1,0 +1,22 @@
+[package]
+name = "setu-agent"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "In-container code execution agent for Setu sandbox"
+
+[[bin]]
+name = "setu-agent"
+path = "src/main.rs"
+
+[dependencies]
+setu-sandbox-proto = { path = "../setu-sandbox-proto" }
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+uuid = { version = "1", features = ["v4"] }
+libc = "0.2"

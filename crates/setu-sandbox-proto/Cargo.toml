@@ -1,0 +1,16 @@
+[package]
+name = "setu-sandbox-proto"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Protobuf and FlatBuffers definitions for setu-sandbox"
+
+[dependencies]
+prost = "0.13"
+tonic = "0.12"
+flatbuffers = "24"
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[build-dependencies]
+tonic-build = "0.12"

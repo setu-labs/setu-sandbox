@@ -1,0 +1,11 @@
+[template]
+id = "go-latest"
+name = "Go 1.24"
+description = "Go toolchain"
+languages = ["go", "golang"]
+base_image = "golang:1.24-bookworm"
+
+[resources]
+memory_bytes = 536870912  # 512 MB
+cpu_quota = 100000
+timeout_ms = 60000

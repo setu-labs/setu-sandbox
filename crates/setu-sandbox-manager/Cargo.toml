@@ -1,0 +1,26 @@
+[package]
+name = "setu-sandbox-manager"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Docker/OCI sandbox manager for Setu"
+
+[[bin]]
+name = "setu-sandbox-manager"
+path = "src/main.rs"
+
+[dependencies]
+setu-sandbox-proto = { path = "../setu-sandbox-proto" }
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+bollard = "0.18"
+tokio-stream = "0.1"
+tar = "0.4"
+walkdir = "2"
+toml = "0.8"
+dirs = "6"

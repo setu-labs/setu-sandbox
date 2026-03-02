@@ -1,0 +1,11 @@
+[template]
+id = "cpp-latest"
+name = "C/C++ (GCC 14)"
+description = "GCC 14 with g++ and standard library"
+languages = ["c", "cpp", "c++"]
+base_image = "gcc:14-bookworm"
+
+[resources]
+memory_bytes = 268435456  # 256 MB
+cpu_quota = 100000
+timeout_ms = 30000
